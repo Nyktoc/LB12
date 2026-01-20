@@ -9,7 +9,7 @@ public class CheckboxesTest extends TestBase {
 
     @Test
     public void testCheckboxesState() {
-        System.out.println("=== Тест: Проверка состояния чекбоксов ===");
+        System.out.println("\n=== Тест: Проверка состояния чекбоксов ===");
 
         CheckboxesPage page = new CheckboxesPage(driver);
         page.navigate();
@@ -18,12 +18,16 @@ public class CheckboxesTest extends TestBase {
         System.out.println("Заголовок: " + page.getPageTitle());
 
         // Проверяем состояние первого чекбокса (должен быть unchecked)
-        Assert.assertFalse(page.isCheckboxSelected(0),
+        boolean firstChecked = page.isCheckboxSelected(0);
+        System.out.println("Первый чекбокс отмечен: " + firstChecked);
+        Assert.assertFalse(firstChecked,
                 "Первый чекбокс должен быть unchecked по умолчанию");
         System.out.println("✓ Первый чекбокс unchecked");
 
         // Проверяем состояние второго чекбокса (должен быть checked)
-        Assert.assertTrue(page.isCheckboxSelected(1),
+        boolean secondChecked = page.isCheckboxSelected(1);
+        System.out.println("Второй чекбокс отмечен: " + secondChecked);
+        Assert.assertTrue(secondChecked,
                 "Второй чекбокс должен быть checked по умолчанию");
         System.out.println("✓ Второй чекбокс checked");
 
@@ -32,7 +36,7 @@ public class CheckboxesTest extends TestBase {
 
     @Test
     public void testToggleCheckboxes() {
-        System.out.println("=== Тест: Переключение чекбоксов ===");
+        System.out.println("\n=== Тест: Переключение чекбоксов ===");
 
         CheckboxesPage page = new CheckboxesPage(driver);
         page.navigate();
