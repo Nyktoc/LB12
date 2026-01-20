@@ -30,6 +30,7 @@ public class CheckboxesPage {
     public void navigate() {
         driver.get("https://the-internet.herokuapp.com/checkboxes");
         wait.until(ExpectedConditions.presenceOfElementLocated(pageTitleLocator));
+        wait.until(ExpectedConditions.visibilityOfAllElements(checkboxes));
     }
 
     public WebElement getCheckbox(int index) {

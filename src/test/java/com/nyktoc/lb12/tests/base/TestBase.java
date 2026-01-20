@@ -18,18 +18,28 @@ public class TestBase {
     @BeforeMethod
     public void setUp() {
         System.out.println("=== Настраиваем драйвер ===");
+
+        // Закрываем старый драйвер если есть
+        if (driver != null) {
+            try {
+                driver.quit();
+            } catch (Exception e) {
+                // Игнорируем ошибки при закрытии
+            }
+        }
+
         WebDriverManager.chromedriver().setup();
 
-        // Опции для Chrome (можно добавить headless для CI)
         ChromeOptions options = new ChromeOptions();
-        // options.addArguments("--headless"); // Раскомментировать для запуска без UI
         options.addArguments("--disable-notifications");
+        options.addArguments("--disable-extensions");
+        options.addArguments("--start-maximized");
 
         driver = new ChromeDriver(options);
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait = new WebDriverWait(driver, Duration.ofSeconds(15));
 
-        driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(15));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(2));
 
         System.out.println("✓ Драйвер готов к работе");
     }
@@ -38,7 +48,12 @@ public class TestBase {
     public void tearDown() {
         System.out.println("=== Закрываем драйвер ===");
         if (driver != null) {
-            driver.quit();
+            try {
+                driver.quit();
+                driver = null;
+            } catch (Exception e) {
+                System.out.println("Ошибка при закрытии драйвера: " + e.getMessage());
+            }
             System.out.println("✓ Драйвер закрыт");
         }
     }
